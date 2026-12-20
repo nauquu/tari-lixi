@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tari Li Xi — Private XTM Gift Envelopes</title>
+<meta name="description" content="Create a private lucky-money gift link for Tari (XTM). Envelope details stay in the URL fragment; funds move wallet-to-wallet in Tari Universe.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23b91c1c'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23fbbf24' font-family='serif'>福</text></svg>">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="seal">福</span><div><strong>Tari Li Xi</strong><small>Private XTM gift envelopes</small></div></div>
+  <nav><a href="#create">Create</a><a href="#how">How it works</a><a href="#metrics">Metrics</a></nav>
+</header>
+
+<main>
+  <!-- OPEN VIEW -->
+  <section id="openView" class="card hidden" aria-live="polite">
+    <p class="eyebrow">🧧 You received a li xi envelope</p>
+    <div id="envelope" class="envelope" role="button" tabindex="0" aria-label="Open envelope">
+      <div class="flap"></div>
+      <div class="env-seal">福</div>
+      <div class="env-label" id="envLabel">Tap to open</div>
+    </div>
+    <div id="giftReveal" class="hidden">
+      <h1 id="giftAmount"></h1>
+      <p id="giftFrom" class="muted"></p>
+      <blockquote id="giftMessage"></blockquote>
+      <p id="giftMeta" class="muted small"></p>
+      <div id="giftAddressBox" class="addrbox hidden">
+        <label>Recipient Tari address in this envelope</label>
+        <code id="giftAddress"></code>
+        <button class="btn ghost" id="copyAddressBtn">Copy address</button>
+      </div>
+      <div class="row">
+        <button class="btn" id="copyGiftLinkBtn">Copy gift link</button>
+        <button class="btn ghost" id="shareGiftBtn">Share</button>
+        <a class="btn ghost" href="./">Create your own</a>
+      </div>
+      <p class="note">This page does not hold funds. XTM moves directly wallet-to-wallet — the sender pays from Tari Universe after checking the address below.</p>
+    </div>
+    <p id="giftError" class="error hidden"></p>
+  </section>
+
+  <!-- CREATE VIEW -->
+  <section id="create" class="hero">
+    <div>
+      <p class="eyebrow">🧧 Lucky money, Tari style</p>
+      <h1>Send a private<br><span class="gold">XTM li xi</span> link</h1>
+      <p class="lead">Create a red-envelope gift link for Tết, birthdays, or just because. The envelope details live only in the link fragment (<code>#…</code>) — never sent to a server. You pay wallet-to-wallet in Tari Universe; this app never touches funds, keys, or seed phrases.</p>
+      <ul class="ticks">
+        <li>🔒 Fragment-only: details are not uploaded anywhere</li>
+        <li>🧾 Honest demo metrics, counted on this device only</li>
+        <li>✅ Wallet checklist so the payment lands safely</li>
+      </ul>
+    </div>
+    <form id="createForm" class="card">
+      <h2>Create envelope</h2>
+      <label>Your name <input id="fFrom" maxlength="40" placeholder="e.g. Quan" required></label>
+      <label>Recipient name <input id="fTo" maxlength="40" placeholder="e.g. Linh"></label>
+      <div class="grid2">
+        <label>Amount (XTM) <input id="fAmount" type="number" min="0.000001" step="any" placeholder="88" required></label>
+        <label>Occasion
+          <select id="fOccasion"><option>Tết</option><option>Birthday</option><option>Wedding</option><option>Thank you</option><option>Just because</option></select>
+        </label>
+      </div>
+      <label>Message <textarea id="fMessage" maxlength="240" rows="3" placeholder="Chúc mừng năm mới! Wishing you health and luck."></textarea></label>
+      <label>Recipient Tari address <span class="muted small">(optional — paste from their Tari Universe receive screen)</span>
+        <input id="fAddress" placeholder="Tari address (base58 or emoji)" autocomplete="off" spellcheck="false">
+      </label>
+      <p id="addrHint" class="small muted"></p>
+      <label>Expires <input id="fExpiry" type="date"></label>
+      <button class="btn big" type="submit">🧧 Create gift link</button>
+      <p class="note">Anyone with the link can view the envelope details. Never put a seed phrase or private key in a gift link.</p>
+    </form>
+  </section>
+
+  <section id="result" class="card hidden">
+    <h2>Your gift link is ready 🎉</h2>
+    <div class="linkrow"><input id="giftLink" readonly><button class="btn" id="copyLinkBtn">Copy</button><button class="btn ghost" id="shareLinkBtn">Share</button></div>
+    <div class="row"><a class="btn ghost" id="previewLink" target="_blank" rel="noopener">Preview envelope</a>
+    <button class="btn ghost" id="newBtn">Create another</button></div>
+    <p class="note">Send the link privately. Then pay the XTM from Tari Universe using the checklist below — the link itself does not transfer funds.</p>
+  </section>
+
+  <section id="how" class="card">
+    <h2>Wallet checklist</h2>
+    <p class="muted">Tick these off on this device. Progress is stored locally only.</p>
+    <ol class="checklist" id="checklist">
+      <li><label><input type="checkbox" data-k="install"> Install / open <a href="https://tari.com/downloads" target="_blank" rel="noopener">Tari Universe</a> and let it sync</label></li>
+      <li><label><input type="checkbox" data-k="backup"> Back up the wallet seed phrase offline (never type it into any website)</label></li>
+      <li><label><input type="checkbox" data-k="address"> Recipient taps <em>Receive</em> and shares their Tari address</label></li>
+      <li><label><input type="checkbox" data-k="verify"> Sender pastes the address and double-checks first/last characters</label></li>
+      <li><label><input type="checkbox" data-k="amount"> Sender enters the exact XTM amount from the envelope</label></li>
+      <li><label><input type="checkbox" data-k="send"> Sender confirms the send in Tari Universe</label></li>
+      <li><label><input type="checkbox" data-k="confirm"> Recipient confirms the XTM arrived</label></li>
+    </ol>
+    <button class="btn ghost small" id="resetChecklist">Reset checklist</button>
+  </section>
+
+  <section id="metrics" class="card">
+    <h2>Metrics <span class="badge">local demo</span></h2>
+    <p class="muted small">Counters below are stored in <strong>this browser only</strong> (localStorage). They are not global user numbers and are never uploaded. A fresh visitor starts at zero.</p>
+    <div class="metrics">
+      <div><strong id="mCreated">0</strong><span>envelopes created here</span></div>
+      <div><strong id="mOpened">0</strong><span>envelopes opened here</span></div>
+      <div><strong id="mCopied">0</strong><span>links copied here</span></div>
+      <div><strong id="mShared">0</strong><span>shares started here</span></div>
+    </div>
+    <button class="btn ghost small" id="resetMetrics">Reset local counters</button>
+  </section>
+
+  <footer class="muted small">
+    Tari Li Xi is an independent open-source demo (MIT). Not affiliated with Tari Labs. XTM payments happen in your own wallet — verify every address before sending.
+  </footer>
+</main>
+<div id="toast" class="toast hidden"></div>
+<script src="app.js"></script>
+</body>
+</html>
