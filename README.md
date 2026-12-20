@@ -2,6 +2,9 @@
 
 Private lucky-money gift links for Tari (XTM) — a static, open-source web app.
 
+"Li xi" is the Vietnamese lucky-money tradition: a red envelope given for
+Tet (Lunar New Year), birthdays, and other celebrations.
+
 **Live demo:** https://nauquu.github.io/tari-lixi/
 
 ## What it does
